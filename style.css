@@ -1,0 +1,182 @@
+/* Importa a fonte Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- Keyframes para as Animações --- */
+@keyframes background-pan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fade-in-scale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    /* Gradiente animado */
+    background: linear-gradient(135deg, #6a11cb, #2575fc, #3a7bd5, #00d2ff);
+    background-size: 400% 400%;
+    animation: background-pan 15s ease infinite;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 420px;
+    max-width: 100%;
+    overflow: hidden;
+    /* Animação de entrada */
+    animation: fade-in-scale 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.header {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 20px 40px;
+}
+
+.header h2 {
+    text-align: center;
+    font-weight: 600;
+    margin: 0;
+}
+
+.form {
+    padding: 30px 40px;
+}
+
+.form-control {
+    margin-bottom: 25px; /* Aumenta o espaçamento */
+    position: relative;
+}
+
+/* --- Efeito de Label Flutuante --- */
+.form-control label {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    font-size: 14px;
+    color: #aaa;
+    pointer-events: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-control input {
+    border: none;
+    border-bottom: 2px solid #f0f0f0;
+    border-radius: 0;
+    display: block;
+    width: 100%;
+    padding: 12px 10px 5px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: transparent;
+}
+
+.form-control input:focus {
+    outline: 0;
+    border-bottom-color: #6a11cb;
+}
+
+/* Quando o input está em foco ou preenchido, o label "flutua" */
+.form-control input:focus + label,
+.form-control input:not(:placeholder-shown) + label {
+    top: -5px;
+    left: 5px;
+    font-size: 12px;
+    color: #6a11cb;
+    background-color: #fff;
+    padding: 0 5px;
+}
+
+/* --- Ícones e Validação com Animação --- */
+.form-control .fa-check-circle,
+.form-control .fa-exclamation-circle {
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    transform: scale(0); /* Começa invisível/pequeno */
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.form-control.success .fa-check-circle {
+    color: #2ecc71;
+    transform: scale(1);
+}
+
+.form-control.error .fa-exclamation-circle {
+    color: #e74c3c;
+    transform: scale(1);
+}
+
+.form-control.error small {
+    visibility: visible;
+    opacity: 1;
+}
+
+.form-control small {
+    color: #e74c3c;
+    position: absolute;
+    bottom: -18px;
+    left: 0;
+    font-size: 12px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+/* --- Botão com Efeito de Brilho --- */
+.form button {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    display: block;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px;
+    margin-top: 20px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Pseudo-elemento para o brilho */
+.form button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s ease;
+    z-index: -1;
+}
+
+.form button:hover::before {
+    left: 100%;
+}
